@@ -19,7 +19,29 @@ if __name__ == "__main__":
     print(pretty_print(graf._asdict()))
 ```
 
-Run a test case based on the Mihalcea paper:
+Then `stage2.py` to collect the keyphrases from a parsed document:
+
+```
+from pytextrank import normalize_key_phrases, pretty_print, render_ranks, text_rank
+import sys
+
+## Stage 2:
+##  * collect and normalize the key phrases from a parsed document
+##
+## INPUTS: <stage1>
+## OUTPUT: JSON format `RankedLexeme(text, rank, ids, pos)`
+
+if __name__ == "__main__":
+  path_stage1 = sys.argv[1]
+
+  graph, ranks = text_rank(path_stage1)
+  render_ranks(graph, ranks)
+
+  for rl in normalize_key_phrases(path_stage1, ranks):
+    print(pretty_print(rl._asdict()))
+```
+
+Now, try running a test case based on the Mihalcea paper:
 
     ./stage1.py dat/mih.json > out1.json
     ./stage2.py out1.json > out2.json
@@ -42,13 +64,60 @@ Run a test case based on the Mihalcea paper:
 0.0275	corresponding algorithms
 ```
 
-NB: results for this implementation are intended more to be used as *feature vectors*, 
-not as academic paper summaries.
+Note that the results for this implementation are intended more for use as *feature vectors* in machine learning, not as academic paper summaries.
 
 
-Run another test based on [Williams](http://mike.place/2016/summarization/), using text from a
-*[Wired](https://www.wired.com/2016/03/googles-ai-wins-pivotal-game-two-match-go-grandmaster/)*
-article:
+Next, consider `stage3.py` to determine the Jaccard distance between a document's feature vector produced by `pytextrank` and each of its sentences:
+
+```
+from pytextrank import pretty_print, rank_kernel, top_sentences
+import sys
+
+## Stage 3:
+##  * calculate a significance weight for each sentence, using MinHash to
+##  * approximate Jaccard distance from key phrases determined by TextRank
+##
+## INPUTS: <stage1> <stage2>
+## OUTPUT: JSON format `SummarySent(dist, idx, text)`
+
+if __name__ == "__main__":
+  path_stage1 = sys.argv[1]
+  path_stage2 = sys.argv[2]
+
+  kernel = rank_kernel(path_stage2, force_encode=False)
+
+  for s in top_sentences(kernel, path_stage1, force_encode=False):
+    print(pretty_print(s._asdict()))
+```
+
+Then `stage4.py` which uses the output from above to summarize:
+
+```
+from pytextrank import limit_keyphrases, limit_sentences, make_sentence
+import sys
+
+## Stage 4:
+##  * summarize a document based on most significant sentences and key phrases
+##
+## INPUTS: <stage2> <stage3>
+## OUTPUT: Markdown format
+
+if __name__ == "__main__":
+  path_stage2 = sys.argv[1]
+  path_stage3 = sys.argv[2]
+
+  phrases = ", ".join([p for p in limit_keyphrases(path_stage2, phrase_limit=12)])
+  sent_iter = sorted(limit_sentences(path_stage3, word_limit=150), key=lambda x: x[1])
+  s = []
+
+  for sent_text, idx in sent_iter:
+    s.append((make_sentence([w for w in sent_text])))
+
+  graf_text = " ".join(s)
+  print("**excerpts:** %s\n\n**keywords:** %s" % (graf_text, phrases,))
+```
+
+Now try running another test based on [Williams](http://mike.place/2016/summarization/), using text from a *[Wired](https://www.wired.com/2016/03/googles-ai-wins-pivotal-game-two-match-go-grandmaster/)* article:
 
     ./stage1.py dat/lee.json > out1.json
     ./stage2.py out1.json > out2.json
@@ -68,10 +137,19 @@ however, this approach is more amenable to:
   * producing results ready for use in a search engine or recommender system
 
 
-## NB: Unicode
+## Notes about Unicode
 
-Note the `force_encode` flags on some of the function calls.
-This forces `utf-8` encoding, in case the input has characters that couldn't be handled otherwise.
-That may require some post-processing for your use cases -- 
-see examples functions in the `stage4.py` code.
-This is **turned off** by default.
+Note the `force_encode` flags on some of the function calls. This forces `utf-8` encoding, in case the input has characters that couldn't be handled otherwise. It's **turned off** by default.
+
+Unicode handling may require some post-processing for your use cases -- see the following example functions for a cheap hack that works:
+
+```
+def de_byte (lexeme):
+  """a cheap hack, b/c unicode is hard"""
+  return lexeme[1:].strip("'")
+
+
+def de_byte_phrase (phrase):
+  """a cheap hack, b/c unicode is hard"""
+  return " ".join([de_byte(l) for l in phrase.split(" ")])
+```
