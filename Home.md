@@ -1,1 +1,1 @@
-Welcome to the pytextrank wiki!
+Welcome to the wiki for `pytextrank`
