@@ -1,6 +1,9 @@
 ## Example Usage
 
-Consider the following examples that use `pytextrank`, beginning with `stage1.py` to parse raw text:
+
+First, check out this example [Jupyter notebook](https://github.com/ceteri/pytextrank/blob/master/example.ipynb)
+
+To go into more detail, consider the following examples that use `pytextrank`, beginning with `stage1.py` to parse raw text:
 
 ```
 from pytextrank import json_iter, parse_doc, pretty_print
