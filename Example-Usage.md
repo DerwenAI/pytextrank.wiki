@@ -13,13 +13,13 @@ import sys
 ## OUTPUT: JSON format `ParsedGraf(id, sha1, graf)`
 
 if __name__ == "__main__":
-  path_stage0 = sys.argv[1]
+    path_stage0 = sys.argv[1]
 
-  for graf in parse_doc(json_iter(path_stage0), force_encode=False):
-    print(pretty_print(graf._asdict()))
+    for graf in parse_doc(json_iter(path_stage0)):
+        print(pretty_print(graf._asdict()))
 ```
 
-Then `stage2.py` to collect the keyphrases from a parsed document:
+Then use `stage2.py` to collect the keyphrases from a parsed document:
 
 ```
 from pytextrank import normalize_key_phrases, pretty_print, render_ranks, text_rank
@@ -32,13 +32,13 @@ import sys
 ## OUTPUT: JSON format `RankedLexeme(text, rank, ids, pos)`
 
 if __name__ == "__main__":
-  path_stage1 = sys.argv[1]
+    path_stage1 = sys.argv[1]
 
-  graph, ranks = text_rank(path_stage1)
-  render_ranks(graph, ranks)
+    graph, ranks = text_rank(path_stage1)
+    render_ranks(graph, ranks)
 
-  for rl in normalize_key_phrases(path_stage1, ranks):
-    print(pretty_print(rl._asdict()))
+    for rl in normalize_key_phrases(path_stage1, ranks):
+        print(pretty_print(rl._asdict()))
 ```
 
 Now, try running a test case based on the Mihalcea paper:
@@ -47,27 +47,27 @@ Now, try running a test case based on the Mihalcea paper:
     ./stage2.py out1.json > out2.json
 
 ```
-0.1286	types systems
-0.0922	mixed types
-0.0711	minimal set
-0.0643	systems
-0.0546	strict inequations
-0.0474	considered
-0.0461	types
-0.0368	natural numbers
-0.0355	minimal supporting set
-0.0355	set
-0.0351	solutions
-0.0321	linear diophantine equations
-0.0291	linear constraints
-0.0286	solving
-0.0275	corresponding algorithms
+0.1328	types systems
+0.0746	minimal set
+0.0664	systems
+0.0546	nonstrict inequations
+0.0479	considered
+0.0469	types
+0.0469	mixed types
+0.0376	natural numbers
+0.0373	minimal generating sets
+0.0373	set
+0.0371	solutions
+0.0327	linear constraints
+0.0327	strict inequations
+0.0295	linear diophantine equations
+0.0291	solving
 ```
 
 Note that the results for this implementation are intended more for use as *feature vectors* in machine learning, not as academic paper summaries.
 
 
-Next, consider `stage3.py` to determine the Jaccard distance between a document's feature vector produced by `pytextrank` and each of its sentences:
+Next, use `stage3.py` to determine the Jaccard distance between a document's feature vector produced by `pytextrank` and each of its sentences:
 
 ```
 from pytextrank import pretty_print, rank_kernel, top_sentences
@@ -81,16 +81,16 @@ import sys
 ## OUTPUT: JSON format `SummarySent(dist, idx, text)`
 
 if __name__ == "__main__":
-  path_stage1 = sys.argv[1]
-  path_stage2 = sys.argv[2]
+    path_stage1 = sys.argv[1]
+    path_stage2 = sys.argv[2]
 
-  kernel = rank_kernel(path_stage2, force_encode=False)
+    kernel = rank_kernel(path_stage2)
 
-  for s in top_sentences(kernel, path_stage1, force_encode=False):
-    print(pretty_print(s._asdict()))
+    for s in top_sentences(kernel, path_stage1):
+        print(pretty_print(s._asdict()))
 ```
 
-Then `stage4.py` which uses the output from above to summarize:
+Then `stage4.py` takes output from the above to summarize:
 
 ```
 from pytextrank import limit_keyphrases, limit_sentences, make_sentence
@@ -103,18 +103,18 @@ import sys
 ## OUTPUT: Markdown format
 
 if __name__ == "__main__":
-  path_stage2 = sys.argv[1]
-  path_stage3 = sys.argv[2]
+    path_stage2 = sys.argv[1]
+    path_stage3 = sys.argv[2]
 
-  phrases = ", ".join([p for p in limit_keyphrases(path_stage2, phrase_limit=12)])
-  sent_iter = sorted(limit_sentences(path_stage3, word_limit=150), key=lambda x: x[1])
-  s = []
+    phrases = ", ".join(set([p for p in limit_keyphrases(path_stage2, phrase_limit=12)]))
+    sent_iter = sorted(limit_sentences(path_stage3, word_limit=150), key=lambda x: x[1])
+    s = []
 
-  for sent_text, idx in sent_iter:
-    s.append((make_sentence([w for w in sent_text])))
+    for sent_text, idx in sent_iter:
+        s.append(make_sentence(sent_text))
 
-  graf_text = " ".join(s)
-  print("**excerpts:** %s\n\n**keywords:** %s" % (graf_text, phrases,))
+    graf_text = " ".join(s)
+    print("**excerpts:** %s\n\n**keywords:** %s" % (graf_text, phrases,))
 ```
 
 Now try running another test based on [Williams](http://mike.place/2016/summarization/), using text from a *[Wired](https://www.wired.com/2016/03/googles-ai-wins-pivotal-game-two-match-go-grandmaster/)* article:
@@ -139,9 +139,7 @@ however, this approach is more amenable to:
 
 ## Notes about Unicode
 
-Note the `force_encode` flags on some of the function calls. This forces `utf-8` encoding, in case the input has characters that couldn't be handled otherwise. It's **turned off** by default.
-
-Unicode handling may require some post-processing for your use cases -- see the following example functions for a cheap hack that works:
+Unicode issues may require some post-processing for your use cases -- see the following example functions for a cheap hack that works:
 
 ```
 def de_byte (lexeme):
