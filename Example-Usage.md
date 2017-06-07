@@ -47,21 +47,22 @@ Now, try running a test case based on the Mihalcea paper:
     ./stage2.py out1.json > out2.json
 
 ```
-0.1328	types systems
-0.0746	minimal set
-0.0664	systems
-0.0546	nonstrict inequations
-0.0479	considered
-0.0469	types
-0.0469	mixed types
-0.0376	natural numbers
-0.0373	minimal generating sets
-0.0373	set
-0.0371	solutions
-0.0327	linear constraints
-0.0327	strict inequations
-0.0295	linear diophantine equations
-0.0291	solving
+0.1275	systems
+0.0901	mixed types
+0.0717	minimal set
+0.0637	types systems
+0.0524	strict inequations
+0.0459	considered
+0.0450	types
+0.0361	natural numbers
+0.0358	minimal generating sets
+0.0358	set
+0.0356	solutions
+0.0314	linear diophantine equations
+0.0283	linear constraints
+0.0279	solving
+0.0262	inequations
+0.0262	nonstrict inequations
 ```
 
 Note that the results for this implementation are intended more for use as *feature vectors* in machine learning, not as academic paper summaries.
