@@ -126,9 +126,9 @@ Now try running another test based on [Williams](http://mike.place/2016/summariz
 
 Which produces `out4.md` as a summary:
 
-> **excerpts:** The Korean-born Lee Sedol will go down in defeat unless he takes each of the match's last three games. Game Three is set for Saturday afternoon inside Seoul's Four Seasons hotel. Lee Sedol is widely-regarded as the top Go player of the last decade, after winning more international titles than all but one other player. Although AlphaGo topped Lee Sedol in the match's first game on Wednesday afternoon, the outcome of Game Two was no easier to predict. In his 1996 match with IBM's Deep Blue supercomputer, world chess champion Gary Kasparov lost the first game but then came back to win the second game and, eventually, the match as a whole. But AlphaGo could not.
+> **excerpts:** The surprisingly skillful Google machine, known as AlphaGo, now needs only one more win to claim victory in the match. The Korean-born Lee Sedol will go down in defeat unless he takes each of the match's last three games. Lee Sedol is widely-regarded as the top Go player of the last decade, after winning more international titles than all but one other player. Although AlphaGo topped Lee Sedol in the match's first game on Wednesday afternoon, the outcome of Game Two was no easier to predict. In his 1996 match with IBM's Deep Blue supercomputer, world chess champion Gary Kasparov lost the first game but then came back to win the second game and, eventually, the match as a whole. But AlphaGo could not.
 
-> **keywords:** first game, google ai, all-important match, lee sedol, more win, alphago, wednesday, downtown seoul, seasons hotel, world chess champion gary kasparov, saturday afternoon, game two, game
+> **keywords:** match, techniques, the google ai, seoul, wednesday afternoon, skillful google machine, grandmaster lee sedol, more win, alphago technique, four seasons hotel, second game, search engine results, wednesday
 
 These results show a summarization similar to slide 30 of the talk; 
 however, this approach is more amenable to:
