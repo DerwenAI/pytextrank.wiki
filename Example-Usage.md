@@ -1,5 +1,7 @@
 First, check out this example [Jupyter notebook](https://github.com/ceteri/pytextrank/blob/master/example.ipynb)
 
+## Statistical Parsing
+
 The following examples go into more detail for using `pytextrank`, beginning with `stage1.py` to parse the segmented sentences from a text:
 
 ```
@@ -18,6 +20,8 @@ if __name__ == "__main__":
     for graf in parse_doc(json_iter(path_stage0)):
         print(pretty_print(graf._asdict()))
 ```
+
+## Ranked Keyphrases
 
 Then use `stage2.py` to collect the keyphrases from a parsed document:
 
@@ -67,6 +71,8 @@ Now, try running a test case based on the Mihalcea paper:
 
 Note that the results for this implementation are intended more for use as *feature vectors* in machine learning, not as academic paper summaries.
 
+
+## Extractive Summarization
 
 Next, use `stage3.py` to determine the Jaccard distance between a document's feature vector produced by `pytextrank` and each of its sentences:
 
@@ -137,6 +143,7 @@ however, this approach is more amenable to:
   * bootstrapping work with new documents about a specific topic
   * producing results ready for use in a search engine or recommender system
 
+---
 
 ## Notes about Unicode
 
