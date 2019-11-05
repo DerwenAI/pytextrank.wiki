@@ -8,6 +8,10 @@
 **Ceshine Lee**  
 *The Artificial Impostor* (2018-12-09)
 
+  - ["Knowledge Graph-based Core Concept Identification in Learning Resources"](https://books.google.com/books?id=SM96DwAAQBAJ&lpg=PA42&ots=T91TURU84E&dq=pytextrank&pg=PA36#v=onepage&q=pytextrank&f=false)  
+**Rubén Manrique**, **Christian Grevisse**, **Olga Mariño**, **Steffen Rothkugel**  
+*8th Joint International Conference, JIST 2018* (2018-11-26)
+
   - ["ScienceSearch: Enabling Search through Automatic Metadata Generation"](https://ieeexplore.ieee.org/document/8588644)  
 **Gonzalo P. Rodrigo**, **Matt Henderson**, **Gunther H. Weber**, **Colin Ophus**, **Katie Antypas**, **Lavanya Ramakrishnan**  
 *2018 IEEE 14th International Conference on e-Science* (2018-10-29)
