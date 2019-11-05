@@ -42,3 +42,7 @@
   - ["Text Summarization in Python: Extractive vs. Abstractive techniques revisited"](https://rare-technologies.com/text-summarization-in-python-extractive-vs-abstractive-techniques-revisited/)  
 **Pranay Mathur**, **Aman Gill**, **Aayush Yadav**  
 *RaRe Technologies* (2017-04-05)
+
+  - ["Single and Multiple Document Summarization with Graph-based Ranking Algorithms"](https://www.youtube.com/watch?v=NvpCFJ0dA8A)  
+**Rada Milhacea**  
+*Microsoft Research @ YouTube* (2016-09-05)
