@@ -1,9 +1,8 @@
-Welcome to the wiki for `pytextrank`
+Welcome to the wiki for **PyTexTrank**
 
-Check out this example [Jupyter notebook](https://github.com/ceteri/pytextrank/blob/master/example.ipynb) and see these notes about [Example Usage](https://github.com/ceteri/pytextrank/wiki/Example-Usage).
+  - [`example.py`](https://github.com/DerwenAI/pytextrank/blob/master/example.py) shows code for example uses
+  - [`explain_algo.ipynb`](https://github.com/DerwenAI/pytextrank/blob/master/explain_algo.ipynb) explains how the *TextRank* algorithm works to extract the top-ranked phrases
+  - [`explain_summ.ipynb`](https://github.com/DerwenAI/pytextrank/blob/master/explain_summ.ipynb) explains how extractive summarization works
 
-Recent talks:
- * *PyTextRank: graph algorithms for enhanced natural language processing*  
-Strata Data Conference, 2017-09-28; [video](https://www.safaribooksonline.com/library/view/strata-data-conference/9781491976326/video316496.html) [slides](https://www.slideshare.net/pacoid/pytextrank-graph-algorithms-for-enhanced-natural-language-processing)
- * *PyTextRank*  
-SF Python Meetup, 2017-02-08; [slides](https://www.slideshare.net/pacoid/sf-python-meetup-textrank-in-python)
+Also, check out the pages listed on the sidebar to the right => :eyes:
+
