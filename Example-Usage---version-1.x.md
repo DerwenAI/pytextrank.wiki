@@ -1,4 +1,4 @@
-First, check out this example [Jupyter notebook](https://github.com/ceteri/pytextrank/blob/master/example.ipynb)
+First, check out this example [Jupyter notebook](https://github.com/DerwenAI/pytextrank/blob/master/archive/example.ipynb)
 
 ## Statistical Parsing
 
