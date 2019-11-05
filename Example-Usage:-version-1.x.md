@@ -1,3 +1,6 @@
+**Note: these instructions have been archived since they only apply for the deprecated 1.x version of the PyTextRank package.**
+---
+
 First, check out this example [Jupyter notebook](https://github.com/DerwenAI/pytextrank/blob/master/archive/example.ipynb)
 
 ## Statistical Parsing
