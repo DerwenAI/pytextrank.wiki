@@ -19,5 +19,5 @@ For related course materials and training, please check for calendar updates in 
 This video provides more more detail about the graph-based approach used in *TextRank*, as well as trade-offs, benchmarks, comparisons with other algorithms, etc.:
 
   - ["Single and Multiple Document Summarization with Graph-based Ranking Algorithms"](https://www.youtube.com/watch?v=NvpCFJ0dA8A)  
-**Rada Mihlacea**  
+**Rada Mihalcea**  
 *Microsoft Research @ YouTube* (2016-09-05)
