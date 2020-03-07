@@ -10,7 +10,7 @@ Welcome to the wiki for **PyTexTrank**
   - [![Google Colab](https://badgen.net/badge/Launch/on%20Google%20Colab/blue?icon=terminal)](https://colab.research.google.com/github/DerwenAI/pytextrank/blob/master/explain_summ.ipynb)  
 [`explain_summ.ipynb`](https://github.com/DerwenAI/pytextrank/blob/master/explain_summ.ipynb) explains how extractive summarization works
 
-Also, check out the pages listed on the sidebar to the right => :eyes:
+Also, check out the pages listed on the sidebar to the right :point_right:
 
 For related course materials and training, please check for calendar updates in the article
 ["Natural Language Processing in Python"](https://medium.com/derwen/natural-language-processing-in-python-832b0a99791b).
