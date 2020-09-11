@@ -46,6 +46,22 @@
 
 ## Citations
 
+  - ["Hierarchical Attention Transformer Architecture For Syntactic Spell Correction"](https://arxiv.org/abs/2005.04876)  
+**Abhishek Niranjan**, **M Ali Basha Shaik**, **Kushal Verma**  
+*arXiv* (2020-05-11)
+
+  - ["Annotation-free Automatic Examination Essay Feedback Generation"](https://ieeexplore.ieee.org/document/8939630)  
+**Filipe Altoe**, **David Joyner**  
+*IEEE Learning With MOOCS* (2019-10-23)
+
+  - ["Automated Text Summarization for the Enhancement of Public Services"](https://arxiv.org/abs/1910.10490)  
+**Xingbang Liu**, **Janyl Jumadinova**  
+*AAAI FSS-19* (2019-10-16)
+
+  - ["How Secure Is Your IoT Network?"](https://ieeexplore.ieee.org/abstract/document/8815678)  
+**Josh Payne**, **Karan Budhraja**, **Ashish Kundu**  
+*2019 IEEE International Congress on Internet of Things* (2019-07-08)
+
   - ["Knowledge Graph-based Core Concept Identification in Learning Resources"](https://books.google.com/books?id=SM96DwAAQBAJ&lpg=PA42&ots=T91TURU84E&dq=pytextrank&pg=PA36#v=onepage&q=pytextrank&f=false)  
 **Rubén Manrique**, **Christian Grevisse**, **Olga Mariño**, **Steffen Rothkugel**  
 *8th Joint International Conference, JIST 2018* (2018-11-26)
