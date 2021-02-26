@@ -1,5 +1,4 @@
-This code was mostly written very late one evening near the beach in A Coruña, Galica.
-The author was teaching an NLP seminar about spaCy at the university during [Big Data Coruña 2019](https://www.citic-research.org/actividades/big-data-coruna-2019.htm).
+The spaCy-based code was originally written very late one evening near the beach in A Coruña, Galica, when the author was teaching an NLP seminar about spaCy at the university during [Big Data Coruña 2019](https://www.citic-research.org/actividades/big-data-coruna-2019.htm).
 
 What a beautiful city there within ancient Celtic lands, guarded by the [Tower of Hercules](https://en.wikipedia.org/wiki/Tower_of_Hercules).
 More than a bit reminiscent of Santa Cruz, California.
